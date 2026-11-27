@@ -1,0 +1,12 @@
+{
+  "name": "tech.aspid.meta-framework",
+  "displayName": "Aspid.Meta",
+  "version": "0.1.0",
+  "description": "A compile-time C# metaprogramming framework for Unity.",
+  "author": {
+    "name": "Vladislav Panin",
+    "url": "https://github.com/VPDPersonal"
+  },
+  "unity": "7000.0",
+  "unityRelease": "0a22"
+}
