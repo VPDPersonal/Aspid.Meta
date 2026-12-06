@@ -19,7 +19,7 @@ private int Increment() => ++_count;
 
 Clone this repository. In Unity's Package Manager, choose **+ → Install package from disk**
 and select [package.json](Packages/tech.aspid.meta-framework/package.json).
-If you use assembly definitions, add an `Aspid.Meta` reference wherever you define aspects or call annotated methods.
+If you use assembly definitions, reference `Aspid.Meta` in assemblies that use its API.
 
 [Try the Trace sample](docs/method-aspects.md#try-the-trace-sample) ·
 [Write your own aspect](docs/method-aspects.md#write-your-own-aspect) ·
