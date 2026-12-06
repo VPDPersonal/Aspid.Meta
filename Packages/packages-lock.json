@@ -130,8 +130,8 @@
       },
       "hash": "ab07cb08542d73d5f013dcb3c559d4328c139255"
     },
-    "tech.aspid.meta-framework": {
-      "version": "file:tech.aspid.meta-framework",
+    "tech.aspid.metaprogramming": {
+      "version": "file:tech.aspid.metaprogramming",
       "depth": 0,
       "source": "embedded",
       "dependencies": {}

@@ -11,6 +11,6 @@
     <!-- Keep at or below the Roslyn version that ships with the oldest supported Unity editor. -->
     <RoslynVersion>4.14.0</RoslynVersion>
     <!-- Unity applies analyzers in this folder only to assemblies that reference Aspid.Meta. -->
-    <UnityAnalyzerFolder>$(MSBuildThisFileDirectory)../Packages/tech.aspid.meta-framework/Source/Roslyn</UnityAnalyzerFolder>
+    <UnityAnalyzerFolder>$(MSBuildThisFileDirectory)../Packages/tech.aspid.metaprogramming/Source/Roslyn</UnityAnalyzerFolder>
   </PropertyGroup>
 </Project>
