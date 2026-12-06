@@ -1,10 +1,10 @@
 <picture>
-  <source srcset="docs/images/banner.webp" type="image/webp" />
-  <img src="docs/images/banner.png" alt="Aspid.Meta" />
+  <source srcset="https://vpdpersonal.github.io/VPDPersonal/banners/aspid-meta/banner.webp" type="image/webp" />
+  <img src="https://vpdpersonal.github.io/VPDPersonal/banners/aspid-meta/banner.png" alt="Aspid.Meta" />
 </picture>
 
-[![Unity 7000.0.0a22+](docs/images/status-badge-unity.svg)](#installation)
-[![Version 0.1.0 alpha](docs/images/status-badge-version.svg)](Packages/tech.aspid.meta-framework/package.json)
+[![Unity 7000.0.0a22+](https://vpdpersonal.github.io/VPDPersonal/badges/aspid-meta/status-badge-unity.svg)](#installation)
+[![Version 0.1.0 alpha](https://vpdpersonal.github.io/VPDPersonal/badges/aspid-meta/status-badge-version.svg)](Packages/tech.aspid.meta-framework/package.json)
 
 Aspid.Meta lets you write reusable method aspects in C# for Unity.
 For example, the [Trace aspect](<Packages/tech.aspid.meta-framework/Samples~/01. Trace/Scripts/TraceAttribute.cs>)
