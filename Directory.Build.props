@@ -1,0 +1,15 @@
+<Project>
+  <!--
+    Applies to the projects that Unity generates for Rider and Visual Studio.
+    Building one first builds the compiler extensions, which copy themselves into the package,
+    and enables Aspid.Meta interceptors next to the ones Burst registers.
+  -->
+  <PropertyGroup>
+    <InterceptorsNamespaces>$(InterceptorsNamespaces);Unity.Burst.Interceptors;Aspid.Meta.Interceptors</InterceptorsNamespaces>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)Roslyn/Aspid.Meta.Generators/Aspid.Meta.Generators.csproj;
+                               $(MSBuildThisFileDirectory)Roslyn/Aspid.Meta.Analyzers/Aspid.Meta.Analyzers.csproj"
+                      ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>

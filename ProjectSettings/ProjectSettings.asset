@@ -882,7 +882,9 @@ PlayerSettings:
   webWasm2023: 1
   webEnableSubmoduleStrippingCompatibility: 0
   scriptingDefineSymbols: {}
-  additionalCompilerArguments: {}
+  additionalCompilerArguments:
+    Standalone:
+    - -features:InterceptorsNamespaces=Unity.Burst.Interceptors;Aspid.Meta.Interceptors
   platformArchitecture: {}
   scriptingBackend:
     Android: 1

@@ -1,0 +1,7 @@
+{
+    "name": "Aspid.Meta.Samples.Trace",
+    "rootNamespace": "Aspid.Meta.Samples.Trace",
+    "references": [
+        "Aspid.Meta"
+    ]
+}

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <IsRoslynComponent>true</IsRoslynComponent>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Aspid.Generators.Helper" Version="0.1.0" PrivateAssets="all" GeneratePathProperty="true" />
+
+    <!-- EmbeddedDependencies loads the helper from this resource when the compiler cannot resolve it. -->
+    <EmbeddedResource Include="$(PkgAspid_Generators_Helper)/lib/netstandard2.0/Aspid.Generators.Helper.dll"
+                      LogicalName="Aspid.Generators.Helper.dll" Visible="false" />
+    <InternalsVisibleTo Include="Aspid.Meta.Tests" />
+  </ItemGroup>
+</Project>
