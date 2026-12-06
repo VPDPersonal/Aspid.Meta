@@ -18,7 +18,7 @@
 
   <ItemGroup>
     <!-- Tests compile the real runtime API of the Unity package. -->
-    <None Include="../../Packages/tech.aspid.meta-framework/Source/**/*.cs" Link="Runtime/%(RecursiveDir)%(Filename)%(Extension)"
+    <None Include="../../Packages/tech.aspid.metaprogramming/Source/**/*.cs" Link="Runtime/%(RecursiveDir)%(Filename)%(Extension)"
           CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

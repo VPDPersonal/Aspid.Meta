@@ -4,10 +4,10 @@
 </picture>
 
 [![Unity 7000.0.0a22+](https://vpdpersonal.github.io/VPDPersonal/badges/aspid-meta/status-badge-unity.svg)](#installation)
-[![Version 0.1.0 alpha](https://vpdpersonal.github.io/VPDPersonal/badges/aspid-meta/status-badge-version.svg)](Packages/tech.aspid.meta-framework/package.json)
+[![Version 0.1.0 alpha](https://vpdpersonal.github.io/VPDPersonal/badges/aspid-meta/status-badge-version.svg)](Packages/tech.aspid.metaprogramming/package.json)
 
 Aspid.Meta lets you write reusable method aspects in C# for Unity.
-For example, the [Trace aspect](<Packages/tech.aspid.meta-framework/Samples~/01. Trace/Scripts/TraceAttribute.cs>)
+For example, the [Trace aspect](<Packages/tech.aspid.metaprogramming/Samples~/01. Trace/Scripts/TraceAttribute.cs>)
 logs each direct call to `Increment()` before the method runs.
 
 ```csharp
@@ -18,20 +18,22 @@ private int Increment() => ++_count;
 ## Installation
 
 Clone this repository. In Unity's Package Manager, choose **+ → Install package from disk**
-and select [package.json](Packages/tech.aspid.meta-framework/package.json).
-If you use assembly definitions, reference `Aspid.Meta` in assemblies that use its API.
+and select [package.json](Packages/tech.aspid.metaprogramming/package.json).
+The package appears as **Aspid.Metaprogramming**. If you use assembly definitions,
+reference `Aspid.Meta` in assemblies that use its API.
+
+If you installed `tech.aspid.meta-framework`, remove that dependency in Package Manager,
+then install `tech.aspid.metaprogramming` from disk as above. Keep your existing `Aspid.Meta`
+namespace and assembly references.
 
 ## Try the Trace sample
 
-In version 0.1.0, Package Manager tries to import samples into `Assets/Samples/Aspid.Meta`.
-Unity rejects that folder because its name ends in `.meta`. Use the following path instead.
-
-1. Copy the [Trace sample folder](<Packages/tech.aspid.meta-framework/Samples~/01. Trace>) from the local package
-   into your project as `Assets/Samples/Trace` and let Unity compile the scripts.
+1. In Package Manager, select **Aspid.Metaprogramming**, open **Samples**, and click **Import**
+   next to **Trace**. If you already copied the sample manually, keep using that copy or remove it before importing.
 2. Add the **Trace Example** component to a GameObject.
 3. Open the component’s context menu in the Inspector and choose **Count Twice**.
 
-On a fresh component, the [sample](<Packages/tech.aspid.meta-framework/Samples~/01. Trace/Scripts/TraceExample.cs>)
+On a fresh component, the [sample](<Packages/tech.aspid.metaprogramming/Samples~/01. Trace/Scripts/TraceExample.cs>)
 calls `Increment()` twice and prints the second return value:
 
 ```text
