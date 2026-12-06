@@ -17,14 +17,15 @@ private int Increment() => ++_count;
 
 ## Installation
 
-Clone this repository. In Unity's Package Manager, choose **+ → Install package from disk**
-and select [package.json](Packages/tech.aspid.metaprogramming/package.json).
-The package appears as **Aspid.Metaprogramming**. If you use assembly definitions,
-reference `Aspid.Meta` in assemblies that use its API.
+In Unity, open **Window → Package Manager**, choose **+ → Install package from git URL…**,
+paste the preview channel URL and click **Install**.
 
-If you installed `tech.aspid.meta-framework`, remove that dependency in Package Manager,
-then install `tech.aspid.metaprogramming` from disk as above. Keep your existing `Aspid.Meta`
-namespace and assembly references.
+```text
+https://github.com/VPDPersonal/Aspid.Meta.git#upm-preview
+```
+
+If you previously installed `tech.aspid.meta-framework`, remove it before installing the preview.
+The package appears as **Aspid.Metaprogramming**. Reference `Aspid.Meta` in assembly definitions that use its API.
 
 ## Try the Trace sample
 
