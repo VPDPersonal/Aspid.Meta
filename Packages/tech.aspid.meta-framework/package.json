@@ -4,9 +4,16 @@
   "version": "0.1.0",
   "description": "A compile-time C# metaprogramming framework for Unity.",
   "author": {
-    "name": "Vladislav Panin",
+    "name": "Aspid",
     "url": "https://github.com/VPDPersonal"
   },
   "unity": "7000.0",
-  "unityRelease": "0a22"
+  "unityRelease": "0a22",
+  "samples": [
+    {
+      "displayName": "Trace",
+      "description": "Attach TraceExample to a GameObject and select Count Twice from its component menu to see two intercepted calls and the final count in the Console.",
+      "path": "Samples~/01. Trace"
+    }
+  ]
 }

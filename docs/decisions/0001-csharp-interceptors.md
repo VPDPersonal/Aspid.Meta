@@ -1,6 +1,6 @@
 # ADR 0001 — Use C# call-site interceptors for the aspect prototype
 
-**Status** — Accepted for the prototype on 2026-11-27. The public API for authoring aspects is still open.
+**Status** — Accepted for the prototype on 2026-11-27. [ADR 0002](0002-compile-method-aspect-templates.md) defines the current template API.
 
 ## Context
 
@@ -10,15 +10,16 @@ Generating a partial wrapper would produce inspectable C#, but it would also req
 
 ## Decision
 
-Apply the aspect at direct calls in assemblies compiled with Aspid.Meta. 
-The Roslyn source generator locates each supported call and emits a C# interceptor that logs the trace and then calls the original method.
+Apply the aspect at direct calls in assemblies compiled with the Aspid.Meta generator and the
+`InterceptorsNamespaces` compiler feature enabled for `Aspid.Meta.Interceptors`.
+The Roslyn source generator locates each supported call and emits a C# interceptor that applies the aspect at the call site.
 Calls originating in an already compiled assembly are outside this model.
 
 ## Consequences
 
-A direct call inside a lambda or named handler is intercepted.
+The same rules apply to direct calls inside a lambda or named handler.
 Binding the attributed method itself to a delegate bypasses interception and produces warning `ASPMETA001`.
-For supported bindings, **Create named trace wrapper** introduces one handler for both subscription and unsubscription.
+For supported bindings, **Create named aspect wrapper** introduces one handler for both subscription and unsubscription.
 
-The prototype supports parameterless, nongeneric, nonvirtual instance methods returning `void`
-on accessible, nongeneric classes.
+The initial prototype supported parameterless, nongeneric, nonvirtual instance methods returning `void`
+on accessible, nongeneric classes. [ADR 0002](0002-compile-method-aspect-templates.md) extends this to by-value results.

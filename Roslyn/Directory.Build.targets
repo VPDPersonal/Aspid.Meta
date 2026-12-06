@@ -1,0 +1,14 @@
+<Project>
+  <!-- Shared setup for the compiler extensions that Unity loads: projects that set IsRoslynComponent. -->
+  <ItemGroup Condition="'$(IsRoslynComponent)' == 'true'">
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="$(RoslynVersion)" PrivateAssets="all" />
+
+    <!-- Each extension compiles the common sources in, so Unity loads it as a single DLL. -->
+    <Compile Include="$(MSBuildThisFileDirectory)Common/**/*.cs" Link="Common/%(RecursiveDir)%(Filename)%(Extension)" />
+    <AdditionalFiles Include="$(MSBuildThisFileDirectory)Common/AnalyzerReleases.*.md" Link="Common/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <Target Name="CopyToUnityPackage" AfterTargets="Build" Condition="'$(IsRoslynComponent)' == 'true'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(UnityAnalyzerFolder)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

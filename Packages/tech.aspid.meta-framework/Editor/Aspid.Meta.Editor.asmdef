@@ -1,0 +1,7 @@
+{
+    "name": "Aspid.Meta.Editor",
+    "rootNamespace": "Aspid.Meta",
+    "includePlatforms": [
+        "Editor"
+    ]
+}
