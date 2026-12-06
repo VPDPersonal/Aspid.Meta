@@ -6,8 +6,8 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <DebugType>embedded</DebugType>
-    <!-- A package DLL must rebuild byte-for-byte after it is committed, including its embedded PDB. -->
-    <EnableSourceLink Condition="'$(Configuration)' == 'Release'">false</EnableSourceLink>
+    <!-- Embedded PDBs include the compiler host's runtime version. Keep them out of the shipped DLLs. -->
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
     <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
 
     <!-- Keep at or below the Roslyn version that ships with the oldest supported Unity editor. -->
