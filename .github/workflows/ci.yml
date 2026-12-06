@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  roslyn:
+    name: Roslyn tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PACKAGE_ROSLYN: Packages/tech.aspid.metaprogramming/Source/Roslyn
+      TEST_PROJECT: Roslyn/Aspid.Meta.Tests/Aspid.Meta.Tests.csproj
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Test compiler extensions built from source
+        run: dotnet test "$TEST_PROJECT" -c Release --nologo -p:UnityAnalyzerFolder="$RUNNER_TEMP/roslyn"
+
+      - name: Verify the shipped compiler extensions match the tested DLLs
+        run: |
+          for name in Aspid.Meta.Analyzers.dll Aspid.Meta.Generators.dll; do
+            if ! cmp "$RUNNER_TEMP/roslyn/$name" "$PACKAGE_ROSLYN/$name"; then
+              echo "::error file=$PACKAGE_ROSLYN/$name::$name differs from the Release build."
+              exit 1
+            fi
+          done

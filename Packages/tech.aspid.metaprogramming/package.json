@@ -1,7 +1,7 @@
 {
   "name": "tech.aspid.metaprogramming",
   "displayName": "Aspid.Metaprogramming",
-  "version": "0.1.0",
+  "version": "0.1.0-alpha.1",
   "description": "A compile-time C# metaprogramming framework for Unity.",
   "license": "MIT",
   "author": {
