@@ -1,0 +1,133 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+env:
+  PACKAGE_PATH: Packages/tech.aspid.metaprogramming
+
+jobs:
+  preflight:
+    name: Preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      upm_branch: ${{ steps.version.outputs.upm_branch }}
+      upm_tag: ${{ steps.version.outputs.upm_tag }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
+      notes: ${{ steps.version.outputs.notes }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Check the release commit is in main
+        run: |
+          git fetch --no-tags origin refs/heads/main
+          if ! git merge-base --is-ancestor HEAD FETCH_HEAD; then
+            echo "::error::Release commit $(git rev-parse --short HEAD) is not in main."
+            exit 1
+          fi
+
+      - name: Check the version and extract release notes
+        id: version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          number='(0|[1-9][0-9]*)'
+          identifier='(0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)'
+          if [[ ! "$version" =~ ^$number\.$number\.$number(-$identifier(\.$identifier)*)?$ ]]; then
+            echo "::error::Expected a version tag such as v0.1.0-alpha.1."
+            exit 1
+          fi
+
+          package_version=$(jq -er .version "$PACKAGE_PATH/package.json")
+          if [[ "$package_version" != "$version" ]]; then
+            echo "::error file=$PACKAGE_PATH/package.json::Package version $package_version does not match tag $GITHUB_REF_NAME."
+            exit 1
+          fi
+
+          if [[ "$version" == *-* ]]; then
+            upm_branch=upm-preview
+            prerelease=true
+          else
+            upm_branch=upm
+            prerelease=false
+          fi
+          upm_tag="$upm_branch/$version"
+          if git show-ref --verify --quiet "refs/tags/$upm_tag"; then
+            echo "::error::Package tag $upm_tag already exists."
+            exit 1
+          fi
+
+          notes=$(awk -v heading="## [$version]" '
+            /^## / {
+              if (capture) exit
+              capture = ($0 == heading || index($0, heading " ") == 1)
+              next
+            }
+            capture { print }
+          ' "$PACKAGE_PATH/CHANGELOG.md")
+          if [[ ! "$notes" =~ [^[:space:]] ]]; then
+            echo "::error file=$PACKAGE_PATH/CHANGELOG.md::Missing release notes under ## [$version]."
+            exit 1
+          fi
+
+          delimiter=$(uuidgen)
+          {
+            echo "upm_branch=$upm_branch"
+            echo "upm_tag=$upm_tag"
+            echo "prerelease=$prerelease"
+            printf 'notes<<%s\n%s\n%s\n' "$delimiter" "$notes" "$delimiter"
+          } >> "$GITHUB_OUTPUT"
+
+  ci:
+    name: CI
+    needs: preflight
+    uses: ./.github/workflows/ci.yml
+
+  publish-upm:
+    name: Publish UPM package
+    needs: [preflight, ci]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      UPM_BRANCH: ${{ needs.preflight.outputs.upm_branch }}
+      UPM_TAG: ${{ needs.preflight.outputs.upm_tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Publish package branch and version tag together
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          upm_sha=$(git subtree split --prefix="$PACKAGE_PATH" HEAD)
+          git tag "$UPM_TAG" "$upm_sha"
+          git push --atomic origin "$upm_sha:refs/heads/$UPM_BRANCH" "refs/tags/$UPM_TAG"
+          echo "Published $UPM_TAG at $upm_sha."
+
+  github-release:
+    name: Create GitHub release
+    needs: [preflight, publish-upm]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PRERELEASE: ${{ needs.preflight.outputs.prerelease }}
+      NOTES: ${{ needs.preflight.outputs.notes }}
+    steps:
+      # Use "Re-run failed jobs" if release creation fails after the package was published.
+      - run: |
+          printf '%s\n' "$NOTES" > "$RUNNER_TEMP/release-notes.md"
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/release-notes.md" --prerelease="$PRERELEASE"

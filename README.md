@@ -4,7 +4,7 @@
 </picture>
 
 [![Unity 7000.0.0a22+](https://vpdpersonal.github.io/VPDPersonal/badges/aspid-meta/status-badge-unity.svg)](#installation)
-[![Version 0.1.0 alpha](https://vpdpersonal.github.io/VPDPersonal/badges/aspid-meta/status-badge-version.svg)](Packages/tech.aspid.metaprogramming/package.json)
+[![Preview 0.1.0-alpha.1](https://vpdpersonal.github.io/VPDPersonal/badges/aspid-meta/status-badge-version.svg)](Packages/tech.aspid.metaprogramming/CHANGELOG.md)
 [![MIT License](https://vpdpersonal.github.io/VPDPersonal/badges/status-badge-license.svg)](LICENSE)
 
 Aspid.Meta lets you define method aspects as C# attributes. In Unity, the compiler applies them at each supported call site.
@@ -16,6 +16,12 @@ paste the preview URL and click **Install**.
 
 ```text
 https://github.com/VPDPersonal/Aspid.Meta.git#upm-preview
+```
+
+To pin the project to **0.1.0-alpha.1**, use this URL instead.
+
+```text
+https://github.com/VPDPersonal/Aspid.Meta.git#upm-preview/0.1.0-alpha.1
 ```
 
 ## Try the Trace sample

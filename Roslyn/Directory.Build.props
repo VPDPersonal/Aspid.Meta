@@ -6,6 +6,8 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <DebugType>embedded</DebugType>
+    <!-- Embedded PDBs include the compiler host's runtime version. Keep them out of the shipped DLLs. -->
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
     <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
 
     <!-- Keep at or below the Roslyn version that ships with the oldest supported Unity editor. -->
