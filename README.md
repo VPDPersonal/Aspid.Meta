@@ -88,7 +88,7 @@ For supported template syntax and helper calls, see [method aspect templates](do
 
 The Unity Editor enables interception for the active build target and recompiles scripts when settings change.
 If a clean CI build needs interception on its first compilation, configure it before starting Unity.
-Use the calling assembly’s `csc.rsp`, or `Assets/csc.rsp` for project-wide settings:
+Add the flag to the calling assembly’s `csc.rsp` if it has one. Otherwise, use `Assets/csc.rsp`.
 
 ```text
 -features:InterceptorsNamespaces=Unity.Burst.Interceptors;Aspid.Meta.Interceptors
