@@ -3,6 +3,7 @@
   "displayName": "Aspid.Metaprogramming",
   "version": "0.1.0",
   "description": "A compile-time C# metaprogramming framework for Unity.",
+  "license": "MIT",
   "author": {
     "name": "Aspid",
     "url": "https://github.com/VPDPersonal"

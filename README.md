@@ -5,6 +5,7 @@
 
 [![Unity 7000.0.0a22+](https://vpdpersonal.github.io/VPDPersonal/badges/aspid-meta/status-badge-unity.svg)](#installation)
 [![Version 0.1.0 alpha](https://vpdpersonal.github.io/VPDPersonal/badges/aspid-meta/status-badge-version.svg)](Packages/tech.aspid.metaprogramming/package.json)
+[![MIT License](https://vpdpersonal.github.io/VPDPersonal/badges/status-badge-license.svg)](LICENSE)
 
 Aspid.Meta lets you define method aspects as C# attributes. In Unity, the compiler applies them at each supported call site.
 
@@ -85,15 +86,16 @@ For supported template syntax and helper calls, see [method aspect templates](do
 
 ## CI setup
 
-`ASPMETA004` means interception is disabled in the calling assembly. Before a batch-mode build,
-add this line to its `csc.rsp` (or to `Assets/csc.rsp` for project-wide settings):
+The Unity Editor enables interception for the active build target and recompiles scripts when settings change.
+If a clean CI build needs interception on its first compilation, configure it before starting Unity.
+Use the calling assembly’s `csc.rsp`, or `Assets/csc.rsp` for project-wide settings:
 
 ```text
 -features:InterceptorsNamespaces=Unity.Burst.Interceptors;Aspid.Meta.Interceptors
 ```
 
 If `InterceptorsNamespaces` is already set, append `Aspid.Meta.Interceptors` to the list.
-To fail the build on this warning, add `-warnaserror:ASPMETA004`.
+To fail CI when a call would bypass an aspect because interception is disabled, add `-warnaserror:ASPMETA004`.
 
 ## Support the project
 
